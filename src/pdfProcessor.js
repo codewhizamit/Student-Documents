@@ -1,4 +1,8 @@
 import { PDFDocument } from 'pdf-lib';
+import * as pdfjsLib from 'pdfjs-dist';
+import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.mjs?url';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 /**
  * Converts an image File (JPG/PNG) to a PDF File
@@ -60,4 +64,61 @@ export async function mergeFilesToPdf(files, outputName) {
 
   const mergedPdfBytes = await mergedPdf.save();
   return new File([mergedPdfBytes], outputName, { type: 'application/pdf' });
+}
+
+/**
+ * Converts an image File to a JPEG File using Canvas
+ * @param {File} imageFile 
+ * @param {string} fileName 
+ * @returns {Promise<File>}
+ */
+export function imageToJpeg(imageFile, fileName) {
+  return new Promise((resolve, reject) => {
+    if (!imageFile.type.startsWith('image/')) {
+      return reject(new Error('File is not an image'));
+    }
+    const img = new Image();
+    const url = URL.createObjectURL(imageFile);
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      canvas.toBlob(async (blob) => {
+        const arrayBuffer = await blob.arrayBuffer();
+        resolve(new File([arrayBuffer], fileName, { type: 'image/jpeg' }));
+        URL.revokeObjectURL(url);
+      }, 'image/jpeg', 0.95);
+    };
+    img.onerror = (e) => reject(e);
+    img.src = url;
+  });
+}
+
+/**
+ * Converts the first page of a PDF File to a JPEG File using pdfjs-dist
+ * @param {File} pdfFile 
+ * @param {string} fileName 
+ * @returns {Promise<File>}
+ */
+export async function pdfToJpeg(pdfFile, fileName) {
+  const arrayBuffer = await pdfFile.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  const page = await pdf.getPage(1);
+  const viewport = page.getViewport({ scale: 2.0 }); // High res
+  
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = viewport.width;
+  canvas.height = viewport.height;
+  
+  await page.render({ canvasContext: ctx, viewport }).promise;
+  
+  return new Promise((resolve) => {
+    canvas.toBlob(async (blob) => {
+      const buffer = await blob.arrayBuffer();
+      resolve(new File([buffer], fileName, { type: 'image/jpeg' }));
+    }, 'image/jpeg', 0.95);
+  });
 }

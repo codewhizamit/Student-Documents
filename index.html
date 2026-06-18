@@ -301,6 +301,32 @@
                 </div>
                 <div class="file-list" id="list-lor2"></div>
               </div>
+
+              <!-- LOR 3 -->
+              <div class="doc-card glass-panel" data-id="lor3">
+                <div class="doc-header">
+                  <h3>LOR 3</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-lor3">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-lor3" hidden>
+                </div>
+                <div class="file-list" id="list-lor3"></div>
+              </div>
+
+              <!-- LOR 4 -->
+              <div class="doc-card glass-panel" data-id="lor4">
+                <div class="doc-header">
+                  <h3>LOR 4</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-lor4">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-lor4" hidden>
+                </div>
+                <div class="file-list" id="list-lor4"></div>
+              </div>
             </div>
           </section>
 
@@ -367,16 +393,35 @@
               </div>
 
               <!-- Study Module -->
-              <div class="doc-card glass-panel" data-id="study_module">
+              <div class="doc-card" data-id="study_module">
                 <div class="doc-header">
                   <h3>Detailed Study Module</h3>
-                  <span class="status-badge status-missing">Missing</span>
+                  <span class="status-badge status-empty">Empty</span>
                 </div>
                 <div class="drop-zone" id="dz-study_module">
                   <i data-lucide="upload-cloud"></i>
                   <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-study_module" hidden>
                 </div>
                 <div class="file-list" id="list-study_module"></div>
+              </div>
+
+              <!-- Custom / Extra Documents -->
+              <div class="doc-card" data-id="custom" style="grid-column: 1 / -1;">
+                <div class="doc-header">
+                  <h3>Custom / Extra Documents</h3>
+                  <span class="status-badge status-empty" id="custom-status">0 Added</span>
+                </div>
+                <p class="doc-desc">Add any other documents not listed above (You can add multiple)</p>
+                
+                <div style="display: flex; gap: 12px; margin-top: 12px; align-items: center; flex-wrap: wrap;">
+                  <input type="text" id="customDocName" placeholder="Document Name (e.g. TICKETS)" style="flex: 1; min-width: 200px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-primary); font-weight: 500; outline: none;">
+                  <input type="file" id="customDocFile" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                  <button class="btn btn-secondary" id="customDocBtn" onclick="document.getElementById('customDocFile').click()"><i data-lucide="paperclip"></i> Choose File</button>
+                  <button class="btn btn-primary" id="addCustomDocBtn"><i data-lucide="plus"></i> Add</button>
+                </div>
+                <div id="customFileNameDisplay" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">No file selected</div>
+                
+                <div class="file-list" id="list-custom" style="margin-top: 16px;"></div>
               </div>
             </div>
           </section>

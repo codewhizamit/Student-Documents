@@ -1,4 +1,4 @@
-import { mergeFilesToPdf, imageToPdf } from './pdfProcessor.js';
+import { mergeFilesToPdf, imageToPdf, imageToJpeg, pdfToJpeg } from './pdfProcessor.js';
 import { generateAndDownloadZip } from './zipGenerator.js';
 import { createIcons, icons } from 'lucide';
 
@@ -25,7 +25,10 @@ const state = {
   neet_receipt: [],
   work_exp: [],
   internship: [],
-  study_module: []
+  study_module: [],
+  custom: [],
+  lor3: [],
+  lor4: []
 };
 
 const fileMap = {}; // Will hold processed final File objects
@@ -57,6 +60,43 @@ function init() {
   generateBtn.addEventListener('click', () => handlePreview(true));
   closePreviewBtn.addEventListener('click', () => modal.classList.add('hidden'));
   confirmGenerateBtn.addEventListener('click', () => generateZip());
+  
+  // Custom document logic
+  const addCustomBtn = document.getElementById('addCustomDocBtn');
+  if (addCustomBtn) {
+    addCustomBtn.addEventListener('click', () => {
+      const nameInput = document.getElementById('customDocName');
+      const fileInput = document.getElementById('customDocFile');
+      
+      const customName = nameInput.value.trim();
+      if (!customName) {
+        alert("Please enter a Document Name.");
+        return;
+      }
+      if (!fileInput.files.length) {
+        alert("Please choose a file first.");
+        return;
+      }
+      
+      const file = fileInput.files[0];
+      file.customName = customName;
+      state.custom.push(file);
+      
+      nameInput.value = '';
+      fileInput.value = '';
+      document.getElementById('customFileNameDisplay').textContent = 'No file selected';
+      
+      updateUI('custom');
+    });
+    
+    document.getElementById('customDocFile').addEventListener('change', (e) => {
+      if (e.target.files.length) {
+        document.getElementById('customFileNameDisplay').textContent = e.target.files[0].name;
+      } else {
+        document.getElementById('customFileNameDisplay').textContent = 'No file selected';
+      }
+    });
+  }
 }
 
 // Theme Handling
@@ -130,23 +170,27 @@ window.removeFile = removeFile;
 function updateUI(id) {
   const listEl = document.getElementById(`list-${id}`);
   const cardEl = document.querySelector(`.doc-card[data-id="${id}"]`);
-  const badge = cardEl.querySelector('.status-badge');
+  if (!cardEl) return;
+  const badge = id === 'custom' ? document.getElementById('custom-status') : cardEl.querySelector('.status-badge');
   
   listEl.innerHTML = '';
   if (state[id].length === 0) {
     badge.className = 'status-badge status-empty';
-    badge.textContent = 'Empty';
+    if (id === 'custom') badge.textContent = '0 Added';
+    else badge.textContent = 'Empty';
     return;
   }
 
   badge.className = 'status-badge status-uploaded';
-  badge.textContent = 'Uploaded';
+  if (id === 'custom') badge.textContent = `${state[id].length} Added`;
+  else badge.textContent = 'Uploaded';
 
   state[id].forEach((file, index) => {
     const item = document.createElement('div');
     item.className = 'file-item glass-panel';
+    const displayName = file.customName ? `${file.customName} (${file.name})` : file.name;
     item.innerHTML = `
-      <span class="file-name" title="${file.name}"><i data-lucide="file"></i> ${file.name}</span>
+      <span class="file-name" title="${displayName}"><i data-lucide="file"></i> ${displayName}</span>
       <button onclick="removeFile('${id}', ${index})"><i data-lucide="trash-2"></i></button>
     `;
     listEl.appendChild(item);
@@ -196,6 +240,8 @@ async function processFiles() {
     { id: 'cv', baseName: 'CV', mergeAsPdf: true },
     { id: 'lor1', baseName: 'LOR1', mergeAsPdf: true },
     { id: 'lor2', baseName: 'LOR2', mergeAsPdf: true },
+    { id: 'lor3', baseName: 'LOR3', mergeAsPdf: true },
+    { id: 'lor4', baseName: 'LOR4', mergeAsPdf: true },
     { id: 'neet', baseName: 'NEET SCORECARD', mergeAsPdf: true },
     { id: 'neet_receipt', baseName: 'NEET RECEIPT', mergeAsPdf: true },
     { id: 'work_exp', baseName: 'WORK EXPERIENCE', mergeAsPdf: true },
@@ -226,14 +272,18 @@ async function processFiles() {
   if (!checkMissing('photo', 'Passport Photo')) {
     const file = state['photo'][0];
     const baseName = `PHOTO -- ${name}`;
-    addFile(renameFile(file, `${baseName}.jpg`));
     
-    // Also generate PDF
     if (file.type.startsWith('image/')) {
+       const jpegFile = await imageToJpeg(file, `${baseName}.jpg`);
+       addFile(jpegFile);
        const pdfFile = await imageToPdf(file, `${baseName}.pdf`);
        addFile(pdfFile);
     } else if (file.type === 'application/pdf') {
+       const jpegFile = await pdfToJpeg(file, `${baseName}.jpg`);
+       addFile(jpegFile);
        addFile(renameFile(file, `${baseName}.pdf`));
+    } else {
+       addFile(renameFile(file, `${baseName}.jpg`));
     }
   }
 
@@ -242,6 +292,14 @@ async function processFiles() {
     const file = state['sop'][0];
     const ext = file.name.substring(file.name.lastIndexOf('.'));
     addFile(renameFile(file, `SOP -- ${name}${ext}`));
+  }
+
+  // Handle Custom Documents
+  for (const file of state['custom']) {
+    const ext = file.name.substring(file.name.lastIndexOf('.'));
+    const safeCustomName = (file.customName || 'CUSTOM_DOCUMENT').toUpperCase();
+    const outName = `${safeCustomName} -- ${name}${ext}`;
+    addFile(renameFile(file, outName));
   }
 
   // Complex Merges
@@ -264,8 +322,8 @@ async function processFiles() {
   }
 
   // LOR Merge
-  if (fileMap['lor1'] || fileMap['lor2']) {
-    const toMerge = [fileMap['lor1'], fileMap['lor2']].filter(Boolean);
+  if (fileMap['lor1'] || fileMap['lor2'] || fileMap['lor3'] || fileMap['lor4']) {
+    const toMerge = [fileMap['lor1'], fileMap['lor2'], fileMap['lor3'], fileMap['lor4']].filter(Boolean);
     if (toMerge.length > 1) {
       const merged = await mergeFilesToPdf(toMerge, `LORS -- ${name}.pdf`);
       addFile(merged, 'merge');
