@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Documentation Automation Platform</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar glass-panel">
+        <div class="logo">
+          <i data-lucide="graduation-cap"></i>
+          <h1>DocuMate</h1>
+        </div>
+        
+        <nav class="nav-menu">
+          <a href="#personal" class="active"><i data-lucide="user"></i> Personal</a>
+          <a href="#academic"><i data-lucide="book-open"></i> Academic</a>
+          <a href="#language"><i data-lucide="languages"></i> Language</a>
+          <a href="#application"><i data-lucide="file-text"></i> Application</a>
+          <a href="#entrance"><i data-lucide="award"></i> Entrance</a>
+          <a href="#additional"><i data-lucide="plus-circle"></i> Additional</a>
+        </nav>
+
+        <div class="theme-toggle">
+          <button id="themeToggleBtn">
+            <i data-lucide="sun"></i> <span id="themeLabel">Light Mode</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="top-header glass-panel">
+          <div class="student-input-group">
+            <label for="studentName"><i data-lucide="user-check"></i> Student Name</label>
+            <input type="text" id="studentName" placeholder="e.g. KHALID" autocomplete="off" />
+          </div>
+          <div class="header-actions">
+             <button id="previewBtn" class="btn btn-secondary"><i data-lucide="eye"></i> Preview Package</button>
+             <button id="generateBtn" class="btn btn-primary"><i data-lucide="package"></i> Generate ZIP</button>
+          </div>
+        </header>
+
+        <div class="content-scroll">
+          
+          <!-- Category: Personal Documents -->
+          <section id="personal" class="doc-category">
+            <h2><i data-lucide="user"></i> Personal Documents</h2>
+            <div class="grid">
+              <!-- Passport -->
+              <div class="doc-card glass-panel" data-id="passport">
+                <div class="doc-header">
+                  <h3>Passport</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <p class="doc-desc">Accepts: Multiple PDFs/JPGs (Auto-merges)</p>
+                <div class="drop-zone" id="dz-passport">
+                  <i data-lucide="upload-cloud"></i>
+                  <p>Drag & Drop or <span>Click to Browse</span></p>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-passport" hidden>
+                </div>
+                <div class="file-list" id="list-passport"></div>
+              </div>
+
+              <!-- Aadhaar -->
+              <div class="doc-card glass-panel" data-id="aadhaar">
+                <div class="doc-header">
+                  <h3>Aadhaar</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <p class="doc-desc">Accepts: PDF/Image</p>
+                <div class="drop-zone" id="dz-aadhaar">
+                  <i data-lucide="upload-cloud"></i>
+                  <p>Drag & Drop or <span>Click</span></p>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-aadhaar" hidden>
+                </div>
+                <div class="file-list" id="list-aadhaar"></div>
+              </div>
+
+              <!-- Passport Photo -->
+              <div class="doc-card glass-panel" data-id="photo">
+                <div class="doc-header">
+                  <h3>Passport Photo</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <p class="doc-desc">Generates: JPG & PDF</p>
+                <div class="drop-zone" id="dz-photo">
+                  <i data-lucide="upload-cloud"></i>
+                  <p>Drag & Drop or <span>Click</span></p>
+                  <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="input-photo" hidden>
+                </div>
+                <div class="file-list" id="list-photo"></div>
+              </div>
+
+              <!-- Teams ID -->
+              <div class="doc-card glass-panel" data-id="teams">
+                <div class="doc-header">
+                  <h3>Teams ID Screenshot</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <p class="doc-desc">Accepts: Image</p>
+                <div class="drop-zone" id="dz-teams">
+                  <i data-lucide="image"></i>
+                  <p>Drag & Drop or <span>Click</span></p>
+                  <input type="file" accept=".jpg,.jpeg,.png" id="input-teams" hidden>
+                </div>
+                <div class="file-list" id="list-teams"></div>
+              </div>
+
+              <!-- Codice Fiscale -->
+              <div class="doc-card glass-panel" data-id="codice">
+                <div class="doc-header">
+                  <h3>Codice Fiscale</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <p class="doc-desc">Accepts: Image</p>
+                <div class="drop-zone" id="dz-codice">
+                  <i data-lucide="image"></i>
+                  <p>Drag & Drop or <span>Click</span></p>
+                  <input type="file" accept=".jpg,.jpeg,.png" id="input-codice" hidden>
+                </div>
+                <div class="file-list" id="list-codice"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category: Academic Documents -->
+          <section id="academic" class="doc-category">
+            <h2><i data-lucide="book-open"></i> Academic Documents</h2>
+            <div class="grid">
+              <!-- 10th -->
+              <div class="doc-card glass-panel" data-id="10th">
+                <div class="doc-header">
+                  <h3>10th Marksheet</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-10th">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-10th" hidden>
+                </div>
+                <div class="file-list" id="list-10th"></div>
+              </div>
+
+              <!-- 11th -->
+              <div class="doc-card glass-panel" data-id="11th">
+                <div class="doc-header">
+                  <h3>11th Marksheet</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-11th">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-11th" hidden>
+                </div>
+                <div class="file-list" id="list-11th"></div>
+              </div>
+
+              <!-- 12th -->
+              <div class="doc-card glass-panel" data-id="12th">
+                <div class="doc-header">
+                  <h3>12th Marksheet</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-12th">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-12th" hidden>
+                </div>
+                <div class="file-list" id="list-12th"></div>
+              </div>
+
+              <!-- Bonafide -->
+              <div class="doc-card glass-panel" data-id="bonafide">
+                <div class="doc-header">
+                  <h3>Bonafide Certificate</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-bonafide">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-bonafide" hidden>
+                </div>
+                <div class="file-list" id="list-bonafide"></div>
+              </div>
+
+              <!-- Predicted -->
+              <div class="doc-card glass-panel" data-id="predicted">
+                <div class="doc-header">
+                  <h3>Predicted Marksheet</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-predicted">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-predicted" hidden>
+                </div>
+                <div class="file-list" id="list-predicted"></div>
+              </div>
+
+              <!-- MOI -->
+              <div class="doc-card glass-panel" data-id="moi">
+                <div class="doc-header">
+                  <h3>Medium of Instruction</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-moi">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-moi" hidden>
+                </div>
+                <div class="file-list" id="list-moi"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category: Language Documents -->
+          <section id="language" class="doc-category">
+            <h2><i data-lucide="languages"></i> Language Documents</h2>
+            <div class="grid">
+              <!-- IELTS -->
+              <div class="doc-card glass-panel" data-id="ielts">
+                <div class="doc-header">
+                  <h3>IELTS</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-ielts">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-ielts" hidden>
+                </div>
+                <div class="file-list" id="list-ielts"></div>
+              </div>
+
+              <!-- IELTS Receipt -->
+              <div class="doc-card glass-panel" data-id="ielts_receipt">
+                <div class="doc-header">
+                  <h3>IELTS Booking Receipt</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-ielts_receipt">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-ielts_receipt" hidden>
+                </div>
+                <div class="file-list" id="list-ielts_receipt"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category: Application Documents -->
+          <section id="application" class="doc-category">
+            <h2><i data-lucide="file-text"></i> Application Documents</h2>
+            <div class="grid">
+              <!-- CV -->
+              <div class="doc-card glass-panel" data-id="cv">
+                <div class="doc-header">
+                  <h3>Europass CV</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-cv">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-cv" hidden>
+                </div>
+                <div class="file-list" id="list-cv"></div>
+              </div>
+
+              <!-- SOP -->
+              <div class="doc-card glass-panel" data-id="sop">
+                <div class="doc-header">
+                  <h3>SOP</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <p class="doc-desc">Accepts: DOC/DOCX (Rename Only)</p>
+                <div class="drop-zone" id="dz-sop">
+                  <i data-lucide="file-text"></i>
+                  <input type="file" accept=".doc,.docx" id="input-sop" hidden>
+                </div>
+                <div class="file-list" id="list-sop"></div>
+              </div>
+
+              <!-- LOR 1 -->
+              <div class="doc-card glass-panel" data-id="lor1">
+                <div class="doc-header">
+                  <h3>LOR 1</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-lor1">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-lor1" hidden>
+                </div>
+                <div class="file-list" id="list-lor1"></div>
+              </div>
+
+              <!-- LOR 2 -->
+              <div class="doc-card glass-panel" data-id="lor2">
+                <div class="doc-header">
+                  <h3>LOR 2</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-lor2">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-lor2" hidden>
+                </div>
+                <div class="file-list" id="list-lor2"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category: Entrance Documents -->
+          <section id="entrance" class="doc-category">
+            <h2><i data-lucide="award"></i> Entrance Documents</h2>
+            <div class="grid">
+              <!-- NEET Scorecard -->
+              <div class="doc-card glass-panel" data-id="neet">
+                <div class="doc-header">
+                  <h3>NEET Scorecard</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-neet">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-neet" hidden>
+                </div>
+                <div class="file-list" id="list-neet"></div>
+              </div>
+
+              <!-- NEET Receipt -->
+              <div class="doc-card glass-panel" data-id="neet_receipt">
+                <div class="doc-header">
+                  <h3>NEET Receipt</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-neet_receipt">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-neet_receipt" hidden>
+                </div>
+                <div class="file-list" id="list-neet_receipt"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category: Additional Documents -->
+          <section id="additional" class="doc-category">
+            <h2><i data-lucide="plus-circle"></i> Additional Documents</h2>
+            <div class="grid">
+              <!-- Work Exp -->
+              <div class="doc-card glass-panel" data-id="work_exp">
+                <div class="doc-header">
+                  <h3>Work Experience</h3>
+                  <span class="status-badge status-empty">Empty</span>
+                </div>
+                <div class="drop-zone" id="dz-work_exp">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-work_exp" hidden>
+                </div>
+                <div class="file-list" id="list-work_exp"></div>
+              </div>
+
+              <!-- Internship -->
+              <div class="doc-card glass-panel" data-id="internship">
+                <div class="doc-header">
+                  <h3>Internship Certificate</h3>
+                  <span class="status-badge status-missing">Missing</span>
+                </div>
+                <div class="drop-zone" id="dz-internship">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-internship" hidden>
+                </div>
+                <div class="file-list" id="list-internship"></div>
+              </div>
+
+              <!-- Study Module -->
+              <div class="doc-card glass-panel" data-id="study_module">
+                <div class="doc-header">
+                  <h3>Detailed Study Module</h3>
+                  <span class="status-badge status-missing">Missing</span>
+                </div>
+                <div class="drop-zone" id="dz-study_module">
+                  <i data-lucide="upload-cloud"></i>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="input-study_module" hidden>
+                </div>
+                <div class="file-list" id="list-study_module"></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal hidden">
+      <div class="modal-content glass-panel">
+        <div class="modal-header">
+          <h2><i data-lucide="package"></i> Package Preview</h2>
+          <button id="closePreviewBtn" class="icon-btn"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="preview-section">
+            <h3>Student Name: <span id="previewStudentName" class="highlight"></span></h3>
+          </div>
+          <div class="preview-grid">
+            <div class="preview-col">
+              <h4>Files to be Generated</h4>
+              <ul id="previewGeneratedList" class="preview-list"></ul>
+            </div>
+            <div class="preview-col">
+              <h4>Files Not Uploaded</h4>
+              <ul id="previewMissingList" class="preview-list"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="confirmGenerateBtn" class="btn btn-primary">Proceed with ZIP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Overlay -->
+    <div id="progressOverlay" class="overlay hidden">
+      <div class="progress-box glass-panel">
+        <div class="spinner"></div>
+        <h3 id="progressTitle">Processing Documents...</h3>
+        <p id="progressText">Please wait while we merge and compress your files.</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
